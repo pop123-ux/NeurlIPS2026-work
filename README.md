@@ -1,1 +1,55 @@
-# NeurlIPS2026-work
+# NeurIPS 2026 — Reproduction, Falsification & Open-Artifacts Lab
+
+**Status: research infrastructure; not a claim of successful reproduction or falsification.**
+
+Grounded in the [research shortlist spreadsheet](https://docs.google.com/spreadsheets/d/1BjQUJDHowUeom576-qaZ39J0P_KkAVMwz8Ue5AEVHKg/edit) (7 rows / 6 distinct candidates). Work on all candidates, but **submit at most five papers**. Original source typos, duplicates, and uncertain code releases are documented in catalog/papers.json.
+
+## Quick start on RunPod JupyterLab
+
+Open JupyterLab Terminal in a persistent /workspace volume and run:
+
+    cd /workspace
+    git clone https://github.com/pop123-ux/NeurlIPS2026-work.git
+    cd NeurlIPS2026-work
+    python -m pip install -e '.[research,dev]'
+    python -m pytest -q
+    n2026 catalog
+    n2026 claims
+
+Do not install multiple conflicting legacy PyG/CUDA dependency stacks into the same environment. Use a separate Python 3.11 venv for EST, and a separate environment for diffusion LMs. See docs/RUNPOD_SETUP.md.
+
+## Actual experiment entrypoints (dry run unless you request execution)
+
+    n2026 run est -- --archive inputs/est_expressiveness.zip --device cuda
+    n2026 run remasking -- --model llada --benchmark gsm8k --block-lengths 32 128
+    n2026 run nbdiff -- --prompts inputs/nbdiff_prompts.jsonl
+    n2026 run ctc -- --predictions inputs/paired_ctc_ce.jsonl
+    n2026 run arfp -- --measurements inputs/arfp_evaluation.jsonl --threshold 0.4 --encoder-name verified_encoder
+    n2026 run disentangle -- --decoder inputs/decoder.pt --latent-codes inputs/latents.npy
+
+To perform a real run, use the direct entrypoint with --execute, or invoke n2026 run PAPER --execute -- [flags]. Heavy models and third-party code require appropriate hardware, licensing and trust decisions.
+
+## Award strategy
+
+- **Best falsification:** a precise registered claim, five independent seeds, matched baselines, full logs, negative controls and a genuinely contradictory measurement. Numerical ties and proxy experiments do not qualify.
+- **Open artifact:** reusable, evidence-backed benchmark datasets/tools/interactive diagnostics derived from runs (not just an unsupported dashboard).
+- **Best Reproduction on Modal:** development may run on RunPod, but the qualifying experiment must **actually execute on Modal** and publish logs, code, environment and agent trace. See docs/AWARD_STRATEGY.md.
+- **Community choice:** clear Gradio Space with interactive comparisons, limitations and verified provenance; no unpublished or invented results.
+
+## Crucial restrictions
+
+The author's EST Table 5 experiment is a **two-example in-sample orientation-fit task**, not a held-out molecular prediction benchmark. Junyi's supplied ZIP is separately held by the project owner; it is **not committed or republished** here. Likewise never upload face photographs, secrets, proprietary checkpoints, authentication tokens, personal data or private email attachments to public Spaces.
+
+Official eligibility is checked programmatically with the dataset Neurips-2026-MLIntern-Repro/papers. The entry written as 2606.1223 in the sheet appears to mean **2606.12232**; this correction is explicit and must be confirmed against the official list before submission.
+
+## Repository map
+
+- catalog/papers.json — exact source row mapping, titles, code-release status and proposed experiments
+- research/claims.py — live official claim/eligibility retrieval; no speculative claim substitutions
+- tasks/ — source-grounded runners for each of the six paper candidates
+- scripts/ — experiment aggregation, Space preparation, prepublication validation
+- spaces/evidence_explorer/ — evidence-driven Gradio interface
+- docs/ — experiment priorities, RunPod environments, Modal and submission requirements
+- runs/ — local ignored measured outputs, checkpoints and logs
+
+**Do not publish without reviewing licensing, evidence quality and private information.**
