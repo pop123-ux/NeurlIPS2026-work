@@ -47,11 +47,36 @@ The source spreadsheet has seven entries representing six unique arXiv papers. S
 
 Environment path /workspace/.venvs. Source requirements are installed from the official repositories. Do not mix legacy CUDA wheels inside a single Python environment.
 
+### Codex CLI — important RunPod fix
+
+**Do not spawn a Codex process from inside Codex.** The old capture-script version invoked `codex exec --sandbox workspace-write` and failed in RunPod's restricted user namespace, then recursively tried to invoke another capture. The updated capture command only copies an already-recorded CLI session.
+
+From an OUTER JupyterLab terminal:
+
+    cd /workspace/NeurlIPS2026-work
+    git pull --ff-only
+    bash scripts/codex_start.sh
+
+Paste the research prompt into that single Codex session. Do not execute `codex_capture.sh` with a prompt.
+
+**If bwrap sandboxing fails even for ordinary commands inside Codex**, leave the interactive UI and launch again from a normal terminal with an explicit unsandboxed opt-in ONLY on a trusted isolated pod without unrelated credentials:
+
+    N2026_UNCONFINED_CODEX=1 bash scripts/codex_start.sh
+
+The unsandboxed mode removes Codex's filesystem/network sandbox. Keep manual review and external isolation; avoid persistent access to personal accounts, tokens and sensitive data.
+
+After completing a real session, to export the private trace WITHOUT spawning another Codex:
+
+    python scripts/codex_export_session.py --list
+    python scripts/codex_export_session.py
+
+These are local raw transcripts. Redact and inspect before including any session trace in a public HF dataset.
+
 ### Codex CLI
     bash scripts/install_codex.sh
     bash scripts/codex_start.sh
 
-Codex should use AGENTS.md and preserve scientific provenance. Launch experiments in a separate terminal if an interactive Codex process is running.
+Codex should use AGENTS.md and preserve scientific provenance. Never spawn a second Codex inside an active session. Use the existing-session exporter instead of the old recursive capture technique.
 
 ### Artifacts
     python scripts/artifact_pipeline.py prepare --paper-id 2505.23086 --evidence-csv outputs/est_evidence.csv
