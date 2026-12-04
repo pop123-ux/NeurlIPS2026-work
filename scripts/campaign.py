@@ -35,6 +35,7 @@ ENVS=Path(os.environ.get("N2026_ENVS_DIR","/workspace/.venvs"))
 PAPER_ENV={
     "est":"est",
     "est_sweep":"est",
+    "est_baselines":"est",
     "remasking":"remasking",
     "nbdiff":"nbdiff",
     "est_import":"core",
@@ -46,6 +47,7 @@ PAPER_ENV={
 SOURCE_IDS={
     "est":"2505.23086",
     "est_sweep":"2505.23086",
+    "est_baselines":"2505.23086",
     "est_import":"2505.23086",
     "remasking":"2606.12232",
     "nbdiff":"2512.06776",
@@ -89,6 +91,7 @@ def make_jobs(profile):
             "est_import":"scripts/import_previous_est.py",
             "est":"tasks/est.py",
             "est_sweep":"tasks/est_sweep.py",
+            "est_baselines":"tasks/est_baselines.py",
             "remasking":"tasks/remasking.py",
             "nbdiff":"tasks/nbdiff.py",
             "ctc":"tasks/ctc.py",
@@ -115,6 +118,17 @@ def make_jobs(profile):
         ],["inputs/est_expressiveness.zip"],
           "runs/campaign_est_reference/benchmark/run.json",gpu=True,
           notes="Exact author's two-example training task, NOT held-out accuracy")
+
+
+        add("est_baselines","Original-source TFN/MACE matched controls",[
+            "--archive","inputs/est_expressiveness.zip",
+            "--folds","3","10","100",
+            "--models","tfn","mace","--seeds","0","1","2","3","4",
+            "--readouts","original","--epochs","1500",
+            "--run-id","campaign_est_baselines","--execute"
+        ],["inputs/est_expressiveness.zip"],
+          "runs/campaign_est_baselines/summary.json",gpu=True,
+          notes="Matched original TFN/MACE source; reuse prior measured ZIP if already imported")
 
         add("est_sweep","Author mechanism: grid/gain/phase controls",[
             "--archive","inputs/est_expressiveness.zip","--profile","full",
@@ -199,25 +213,17 @@ def blockers(job):
         except ValueError:issues.append("ARFP_THRESHOLD must be numeric")
         if os.environ.get("ARFP_ENCODER","").strip().upper()=="UNREGISTERED":
             issues.append("ARFP_ENCODER must name actual frozen encoder")
-    if job.gpu and os.environ.get("N2026_SKIP_GPU_CHECK")!="1":
+    if job.gpu and os.environ.get("N2026_SKIP_GPU_CHECK")!="1" and env_python(job).is_file():
         try:
-            import torch
-            if not torch.cuda.is_available():
-                # This checks controller's Python only. GPU probe in isolated env is below.
-                output=subprocess.run([str(env_python(job)),"-c",
-                   "import torch; assert torch.cuda.is_available()"],
-                   capture_output=True,text=True,timeout=12)
-                if output.returncode:
-                    issues.append("GPU unavailable in task environment (CUDA/torch setup)")
-        except ImportError:
-            try:
-                output=subprocess.run([str(env_python(job)),"-c","import torch; assert torch.cuda.is_available()"],
-                   capture_output=True,text=True,timeout=12)
-                if output.returncode:issues.append("CUDA unavailable in task environment")
-            except Exception:
-                issues.append("GPU availability unverified")
-        except Exception as exc:
-            issues.append("GPU preflight failure: "+str(exc))
+            output=subprocess.run(
+                [str(env_python(job)),"-c",
+                 "import torch; assert torch.cuda.is_available(), 'CUDA not available'"],
+                capture_output=True,text=True,timeout=25)
+            if output.returncode:
+                issues.append("CUDA unavailable in task environment: "+
+                              (output.stderr.strip()[-300:] or "torch CUDA check failed"))
+        except (OSError,subprocess.TimeoutExpired) as exc:
+            issues.append("GPU task env diagnostic failed: "+str(exc))
     return issues
 
 def load_state():
@@ -329,6 +335,9 @@ def main(argv=None):
                 continue
             if last.get("status")=="failed" and not a.retry_failed:
                 print("SKIP failed (use --retry-failed):",job.name)
+                continue
+            if job.task in ("est","est_baselines") and (ROOT/"outputs"/"est_evidence.csv").is_file():
+                print("SKIP unnecessary EST retraining: previous measured evidence imported:",job.name)
                 continue
             problems=blockers(job)
             if problems:
