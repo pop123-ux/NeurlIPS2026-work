@@ -18,6 +18,8 @@ Open JupyterLab Terminal in a persistent /workspace volume and run:
 
 Do not install multiple conflicting legacy PyG/CUDA dependency stacks into the same environment. Use a separate Python 3.11 venv for EST, and a separate environment for diffusion LMs. See docs/RUNPOD_SETUP.md.
 
+**JupyterLab GUI:** open [`notebooks/00_research_control_center.ipynb`](notebooks/00_research_control_center.ipynb) to inspect the six-paper catalog, live-claim instructions, missing inputs, RunPod GPU, and executable dry-run commands.
+
 ## Actual experiment entrypoints (dry run unless you request execution)
 
     n2026 run est -- --archive inputs/est_expressiveness.zip --device cuda
