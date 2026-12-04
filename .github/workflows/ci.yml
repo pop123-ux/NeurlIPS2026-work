@@ -18,3 +18,14 @@ jobs:
         run: python -m pytest -q
       - name: Check CLI catalog
         run: python -m research.cli catalog
+      - name: Compile every Python research entrypoint
+        run: python -m compileall -q research tasks scripts spaces tests
+      - name: Validate Bash launchers
+        run: |
+          for f in scripts/*.sh; do bash -n "$f"; done
+      - name: Review one-command campaign without GPU
+        run: |
+          python scripts/campaign.py status
+          python scripts/campaign.py plan --profile pilot > /tmp/plan.txt
+          grep -q 'BLOCKED' /tmp/plan.txt
+          python scripts/campaign.py report
