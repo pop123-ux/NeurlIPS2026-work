@@ -55,3 +55,14 @@ Official eligibility is checked programmatically with the dataset Neurips-2026-M
 - runs/ — local ignored measured outputs, checkpoints and logs
 
 **Do not publish without reviewing licensing, evidence quality and private information.**
+
+## One-command experiment campaign (recommended)
+
+    bash scripts/runpod_bootstrap.sh
+    python scripts/campaign.py preflight
+    python scripts/campaign.py run --profile pilot --execute
+    python scripts/campaign.py run --profile full --execute
+    python scripts/campaign.py report
+    python scripts/compile_evidence.py
+
+Or use bash scripts/one_click_runpod.sh pilot for setup + ready tasks + report. Consult AGENTS.md to use Codex CLI (`bash scripts/install_codex.sh`, then `bash scripts/codex_start.sh`). Actual model-specific prerequisites and their independent environments are described in docs/CAMPAIGN.md. Full takes substantially more compute, runs jobs sequentially and may be blocked by missing official checkpoints.

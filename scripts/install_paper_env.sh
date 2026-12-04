@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if [[ $# -lt 1 ]]; then echo "Usage: bash scripts/install_paper_env.sh core|est|remasking|nbdiff" >&2; exit 2; fi
+if [[ $# -lt 1 ]]; then echo "Usage: bash scripts/install_paper_env.sh core|est|remasking|nbdiff|disentangle" >&2; exit 2; fi
 cd "$(dirname "$0")/.."
 paper="$1"
 root="/workspace/.venvs"
 py="python3.11"
-case "$paper" in core|est|remasking|nbdiff) ;; *) echo "Unsupported track" >&2; exit 2;; esac
+case "$paper" in core|est|remasking|nbdiff|disentangle) ;; *) echo "Unsupported track" >&2; exit 2;; esac
 command -v "$py" >/dev/null || { echo "Python 3.11 required" >&2; exit 2; }
 mkdir -p "$root" vendor
 venv="$root/neurlips_$paper"
@@ -26,6 +26,10 @@ case "$paper" in
   src="vendor/remasking-dllm"
   [[ -f "$src/requirements.txt" ]] || git clone --depth 1 https://github.com/stipefrkovic/remasking-dllm.git "$src"
   "$venv/bin/python" -m pip install -r "$src/requirements.txt"
+  "$venv/bin/python" -m pip install -e . --no-deps
+ ;;
+ disentangle)
+  "$venv/bin/python" -m pip install "torch>=2.3" "scikit-learn>=1.4" "numpy>=1.26" "pandas>=2.2" "scipy>=1.11"
   "$venv/bin/python" -m pip install -e . --no-deps
  ;;
  nbdiff)

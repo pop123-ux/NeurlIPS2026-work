@@ -64,7 +64,7 @@
         5
       ],
       "original_link": "https://paperswithcode.co/pdf/2601.22947",
-      "title": "Reconsidering Positional Supervision in Masked Diffusion Language Model Training",
+      "title": "Relaxing Positional Alignment in Masked Diffusion Language Models",
       "code_url": null,
       "code_status": "unverified",
       "priorities": [
@@ -73,7 +73,7 @@
         "open_artifact"
       ],
       "experiment": "ctc",
-      "note": "Controlled token-shift evaluation of CE versus alignment-flexible CTC; requires real model outputs."
+      "note": "CTC-S with slack token; official author training code release not verified. Evaluate genuine pretrained model outputs, paper's positional-shift probe and five open-ended benchmarks when original checkpoints exist."
     },
     {
       "arxiv_id": "2505.23086",

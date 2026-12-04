@@ -26,7 +26,7 @@ Primary comparisons: protected image → evaluated identity similarity; protecte
 
 Released repo contains generation_utils.py and demo.py and links NBDiff-7B weights. Evaluate real prompts against identical checkpoints under different block sizes with tasks/nbdiff.py; record latency, output text, token counts, seeds and task accuracy if public gold answers exist. Do not describe this as reproducing the original 7B adaptation training. For full reproduction, obtain original data mixture, training config, AR initialization checkpoint and compute budget. For open artifact, offer a public block-size/quality explorer.
 
-## 2601.22947 — Positional supervision in MDLM training
+## 2601.22947 — Relaxing Positional Alignment in Masked Diffusion Language Models
 
 **Source:** https://arxiv.org/abs/2601.22947.
 
@@ -37,3 +37,7 @@ Paper compares positional CE with alignment-flexible CTC involving slack tokens 
 **Source:** https://arxiv.org/abs/2410.22559 (v7). The paper's mathematical equivalences rest on smoothness and factorization assumptions.
 
 Use actual trained decoder and inferred latent vectors to measure Jacobian SVD, right singular directions and conditioning with tasks/disentangle.py. The script explicitly reports these as numerical diagnostics, not proofs or a falsified theorem. A rigorous claim test needs careful implementation of the exact C1/C2 definitions, a dataset with known independent factors or expert labels, and counterexamples satisfying *all* theorem hypotheses. Do not mistake singular-value instability or a nonidentifiable latent gauge for mathematical falsification.
+
+
+### New actual dSprites empirical comparison
+The official hackathon claim for 2410.22559 is Figure 6: diagonal vs full Gaussian VAE posterior covariance at beta=0.001,0.01,0.1,1 across five seeds and MIG/AAS. Use scripts/fetch_dsprites.py and tasks/disentangle_vae.py to train a source-grounded independent implementation on genuine dSprites with 5 known generative factors. It computes a discretized MIG plus an explicitly *not-AAS* axis proxy. DO NOT claim an exact Figure 6 reproduction until original architecture, data sampling and exact AAS implementation are matched. The Jacobian-SVD runner is a separate exploratory analysis.

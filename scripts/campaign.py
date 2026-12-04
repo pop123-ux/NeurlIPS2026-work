@@ -40,7 +40,8 @@ PAPER_ENV={
     "est_import":"core",
     "ctc":"core",
     "arfp":"core",
-    "disentangle":"core",
+    "disentangle":"disentangle",
+    "disentangle_vae":"disentangle",
 }
 SOURCE_IDS={
     "est":"2505.23086",
@@ -51,6 +52,7 @@ SOURCE_IDS={
     "ctc":"2601.22947",
     "arfp":"2605.01217",
     "disentangle":"2410.22559",
+    "disentangle_vae":"2410.22559",
 }
 
 def now():
@@ -92,6 +94,7 @@ def make_jobs(profile):
             "ctc":"tasks/ctc.py",
             "arfp":"tasks/arfp.py",
             "disentangle":"tasks/disentangle.py",
+            "disentangle_vae":"tasks/disentangle_vae.py",
         }
         cmd=[executable,str(ROOT/scripts[task]),*flags]
         runs.append(Job(name,task,profile,cmd,required,output,gpu,permission,notes))
@@ -159,6 +162,12 @@ def make_jobs(profile):
     ],["inputs/arfp_evaluation.jsonl"],f"runs/campaign_arfp_{profile}/summary.json",
        permission="ARFP_THRESHOLD,ARFP_ENCODER",
        notes="Requires pre-registered frozen face encoder, thresholds and consented identities")
+
+    add("disentangle_vae","Real dSprites diagonal vs full covariance beta-VAE",[ 
+        "--dataset","inputs/dsprites.npz","--profile",profile,
+        "--run-id",f"campaign_disentangle_vae_{profile}","--execute"
+    ],["inputs/dsprites.npz"],f"runs/campaign_disentangle_vae_{profile}/summary.json",gpu=True,
+      notes="Independent actual dSprites VAE implementation; MIG measured, paper AAS not computed")
 
     add("disentangle","Real decoder Jacobian controls",[
         "--decoder","inputs/decoder.pt","--latent-codes","inputs/latents.npy",

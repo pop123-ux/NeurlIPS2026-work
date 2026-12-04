@@ -43,6 +43,7 @@ The source spreadsheet has seven entries representing six unique arXiv papers. S
     bash scripts/install_paper_env.sh est
     bash scripts/install_paper_env.sh remasking
     bash scripts/install_paper_env.sh nbdiff
+    bash scripts/install_paper_env.sh disentangle
 
 Environment path /workspace/.venvs. Source requirements are installed from the official repositories. Do not mix legacy CUDA wheels inside a single Python environment.
 
@@ -63,3 +64,9 @@ Publishing is intentionally opt-in. The full public Space requires reviewed evid
     python scripts/campaign.py run --profile pilot --execute --retry-failed
 
 Each job has a stable ID from its parameters, stdout and stderr logs, and a status entry. Do not delete completed evidence to change a headline.
+
+### Real dSprites VAE test
+    python scripts/fetch_dsprites.py
+    bash scripts/install_paper_env.sh disentangle
+    python tasks/disentangle_vae.py --dataset inputs/dsprites.npz --profile pilot --execute
+The pilot fits 4 real beta-VAEs; full fits 40 models across beta and five seeds. These are independently implemented tests, not the paper's exact reported AAS or architecture.

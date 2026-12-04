@@ -132,6 +132,17 @@ def add_disentangle(rows):
             "actual decoder Jacobian; heuristic NOT a theorem falsification",
             str(path.relative_to(ROOT)))
 
+def add_disentangle_vae(rows):
+    for path in (ROOT/"runs").glob("campaign_disentangle_vae_*/summary.json"):
+        doc=json.loads(path.read_text())
+        for r in doc.get("measurements",[]):
+            model=f"betaVAE-{r[\'posterior\']}-beta{r[\'beta\']}"
+            protocol=f"genuine dSprites, independent architecture, steps={r[\'steps\']}; NOT authors exact AAS"
+            src=str(path.relative_to(ROOT))
+            add(rows,"2410.22559",model,r["seed"],"discretized_MIG",r.get("mig"),protocol,src)
+            add(rows,"2410.22559",model,r["seed"],"axis_proxy_not_AAS",r.get("axis_proxy_not_AAS"),protocol,src)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--outdir",type=Path,default=ROOT/"outputs")
@@ -139,6 +150,7 @@ def main():
     evidence=[]
     add_est(evidence);add_remasking(evidence);add_nbdiff(evidence)
     add_ctc(evidence);add_arfp(evidence);add_disentangle(evidence)
+    add_disentangle_vae(evidence)
     outdir=args.outdir;outdir.mkdir(exist_ok=True,parents=True)
     if not evidence:
         print("No measured results. Nothing was fabricated. Stage the actual EST result archives or run genuine experiments.")
