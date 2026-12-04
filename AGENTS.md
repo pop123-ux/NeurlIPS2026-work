@@ -2,6 +2,16 @@
 
 This repository supports actual paper reproduction and falsification, not a demonstration.
 
+## CRITICAL: RunPod + Codex execution safety
+
+- **NEVER call `codex`, `codex exec`, `scripts/codex_start.sh`, `scripts/install_codex.sh`, or any command that launches another agent FROM INSIDE the current Codex conversation.** This causes nested execution and failed namespace / approval requests on RunPod.
+- **NEVER invoke `scripts/codex_capture.sh` with a prompt.** The previous wrapper was broken; it has been replaced with a nonrecursive existing-session exporter.
+- To carry out a user instruction, use the CURRENT Codex agent's normal shell/editor tools and invoke only the Python campaign subprocesses.
+- For trace capture, Codex CLI saves real event logs locally under `~/.codex/sessions`. From a normal shell, run `python scripts/codex_export_session.py --list` then `python scripts/codex_export_session.py`. Exporting a trace NEVER starts Codex.
+- The active agent must never ingest or print its entire own session JSONL: it can contain personal or private data and cause recursive context growth. Export the original file locally, then review and redact it before any publication.
+- If tools fail with `bwrap: No permissions to create a new namespace`, report the kernel/container sandbox issue rather than trying to bypass it through nested Codex. In an isolated user-controlled pod the operator may explicitly launch Codex unsandboxed from the OUTER shell using `N2026_UNCONFINED_CODEX=1 bash scripts/codex_start.sh`, but only after reviewing the loss of filesystem/network isolation.
+- Do not silently modify `~/.codex/config.toml`, disable system protections, or grant broad command approvals.
+
 ## Priorities
 1. Inspect catalog/papers.json, docs/CAMPAIGN.md, docs/PAPER_PLANS.md and docs/AWARD_STRATEGY.md.
 2. Run python -m pytest -q; python scripts/campaign.py status; python scripts/campaign.py plan --profile pilot.
@@ -31,5 +41,5 @@ This repository supports actual paper reproduction and falsification, not a demo
 - Keep a human-readable research log. Check reproducibility before making scientific claims.
 - For release, inspect exact metrics and redact private files before Hub upload.
 
-## Codex first prompt
+## Codex first prompt — paste directly into the ALREADY OPEN Codex interface
 "Read AGENTS.md and docs/CAMPAIGN.md; run tests; audit the campaign plan; fix any blocking issues; then execute the fastest real pilot jobs with logs and explicit evidence provenance. Never report simulated results as reproduced."
