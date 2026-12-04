@@ -130,6 +130,22 @@ def add_nbdiff(rows):
                 add(rows,"2512.06776",f"NBDiff-block-{block}",seed,"reference_exact_match_pct",100*score,
                     protocol+"; exact normalized text comparison",src)
 
+def add_nbdiff_gsm8k(rows):
+    for path in (ROOT/"runs").glob("campaign_nbdiff_*/gsm8k_evaluation.json"):
+        doc=json.loads(path.read_text())
+        for record in doc.get("summaries",[]):
+            seed=int(record["seed"])
+            block=int(record["block_length"])
+            model=f"NBDiff-block-{block}"
+            protocol=(f"real held-out GSM8K final numeric answer; "
+                      f"model=NBDiff-7B; block={block}; seed={seed}; "
+                      f"not original 7B training reproduction")
+            src=str(path.relative_to(ROOT))
+            add(rows,"2512.06776",model,seed,"gsm8k_final_numeric_accuracy_pct",
+                record.get("gsm8k_final_numeric_accuracy_pct"),protocol,src)
+            add(rows,"2512.06776",model,seed,"mean_inference_seconds",
+                record.get("mean_inference_seconds"),protocol,src)
+
 def add_ctc(rows):
     for path in (ROOT/"runs").glob("campaign_ctc_*/summary.json"):
         doc=json.loads(path.read_text())
@@ -171,7 +187,7 @@ def main():
     args=parser.parse_args()
     evidence=[]
     add_est(evidence);add_est_baselines(evidence);add_remasking(evidence);add_nbdiff(evidence)
-    add_ctc(evidence);add_arfp(evidence);add_disentangle(evidence)
+    add_nbdiff_gsm8k(evidence);add_ctc(evidence);add_arfp(evidence);add_disentangle(evidence)
     add_disentangle_vae(evidence)
     outdir=args.outdir;outdir.mkdir(exist_ok=True,parents=True)
     if not evidence:
