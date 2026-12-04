@@ -55,6 +55,28 @@ def add_est(rows):
                 add(rows,pid,label,r.get("seed",0),"generic_equivariance_error",
                     r.get("operator",{}).get("generic_equivariance_relative_mean"),protocol,source)
 
+def add_est_baselines(rows):
+    for path in (ROOT/"runs").glob("campaign_est_baselines/summary.json"):
+        doc=json.loads(path.read_text())
+        for r in doc.get("records",[]):
+            fold=r.get("fold")
+            readout=r.get("readout")
+            seed=r.get("seed")
+            fin=r.get("final",{})
+            src=str(path.relative_to(ROOT))
+            protocol=(f"author graph n={fold}; original pinned baseline L=1; "
+                      f"readout={readout}; same TWO TRAINING examples; not held-out")
+            label=str(r.get("model","baseline")).upper()+"-"+str(readout)
+            for metric,key in (("raw_argmax_train_accuracy_pct","accuracy_pct"),
+                               ("logit_margin","margin"),
+                               ("feature_gap","feature_gap"),
+                               ("relative_feature_gap","relative_feature_gap"),
+                               ("cross_entropy","cross_entropy")):
+                add(rows,"2505.23086",label,seed,metric,fin.get(key),protocol,src)
+            add(rows,"2505.23086",label,seed,
+                "substantial_separation_diagnostic",
+                int(bool(r.get("substantial_separation_diagnostic"))),protocol,src)
+
 def add_remasking(rows):
     for folder in (ROOT/"runs").glob("campaign_remasking_*"):
         for rdir in folder.iterdir():
@@ -148,7 +170,7 @@ def main():
     parser.add_argument("--outdir",type=Path,default=ROOT/"outputs")
     args=parser.parse_args()
     evidence=[]
-    add_est(evidence);add_remasking(evidence);add_nbdiff(evidence)
+    add_est(evidence);add_est_baselines(evidence);add_remasking(evidence);add_nbdiff(evidence)
     add_ctc(evidence);add_arfp(evidence);add_disentangle(evidence)
     add_disentangle_vae(evidence)
     outdir=args.outdir;outdir.mkdir(exist_ok=True,parents=True)
