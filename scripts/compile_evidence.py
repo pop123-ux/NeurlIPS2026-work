@@ -136,8 +136,8 @@ def add_disentangle_vae(rows):
     for path in (ROOT/"runs").glob("campaign_disentangle_vae_*/summary.json"):
         doc=json.loads(path.read_text())
         for r in doc.get("measurements",[]):
-            model=f"betaVAE-{r[\'posterior\']}-beta{r[\'beta\']}"
-            protocol=f"genuine dSprites, independent architecture, steps={r[\'steps\']}; NOT authors exact AAS"
+            model=f"betaVAE-{r['posterior']}-beta{r['beta']}"
+            protocol=f"genuine dSprites, independent architecture, steps={r['steps']}; NOT authors exact AAS"
             src=str(path.relative_to(ROOT))
             add(rows,"2410.22559",model,r["seed"],"discretized_MIG",r.get("mig"),protocol,src)
             add(rows,"2410.22559",model,r["seed"],"axis_proxy_not_AAS",r.get("axis_proxy_not_AAS"),protocol,src)
