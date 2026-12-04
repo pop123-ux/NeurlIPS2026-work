@@ -29,7 +29,7 @@ fi
 if [[ -d vendor/remasking-dllm || "$profile" == "pilot" || "$profile" == "full" ]]; then
  bash scripts/install_paper_env.sh remasking || echo "Remasking dependencies blocked; campaign will mark unavailable."
 fi
-if [[ -f inputs/nbdiff_prompts.jsonl && "$N2026_TRUST_REMOTE_CODE" == "1" ]]; then
+if [[ -f inputs/nbdiff_prompts.jsonl && "${N2026_TRUST_REMOTE_CODE:-0}" == "1" ]]; then
  bash scripts/install_paper_env.sh nbdiff || echo "NBDiff dependencies blocked; campaign will mark unavailable."
 fi
 if [[ -f inputs/dsprites.npz ]]; then
@@ -39,6 +39,11 @@ fi
 python scripts/campaign.py preflight
 python scripts/campaign.py run --profile "$profile" --execute
 python scripts/campaign.py report
+for gen in runs/campaign_nbdiff_*/generations.jsonl; do
+ if [[ -f "$gen" ]]; then
+   python scripts/evaluate_nbdiff.py --generations "$gen" || echo "NBDiff numeric-score audit incomplete."
+ fi
+done
 python scripts/compile_evidence.py || echo "No measured experiments yet; evidence compile skipped."
 if [[ -f outputs/all_evidence.csv ]]; then
  python scripts/stage_all_artifacts.py || echo "Artifact staging requires review of evidence sources."
