@@ -46,10 +46,25 @@ def freeze(dest):
     return dest/"pip_freeze.txt"
 
 def archive_run(folder,output):
-    folder=Path(folder);output=Path(output).resolve()
-    if not (folder/"run.json").exists():raise ValueError("No complete run manifest")
+    """Package one experiment, including nested per-condition logs.
+
+    A source-grounded result may have a root run.json (single command), a
+    protocol.json (multi-run suite), or a measured summary at root. A
+    suite can also have run.json only inside child directories.
+    """
+    folder=Path(folder).resolve();output=Path(output).resolve()
+    if not folder.is_dir():
+        raise ValueError(f"Run directory does not exist: {folder}")
+    manifest_names={"run.json","protocol.json","summary.json","jacobian_diagnostics.json"}
+    has_manifest=any((folder/name).is_file() for name in manifest_names)
+    has_nested=any(folder.rglob("run.json"))
+    if not (has_manifest or has_nested):
+        raise ValueError("No experiment manifest; refusing to archive unverified files")
+    all_files=sorted(p for p in folder.rglob("*") if p.is_file() and p.resolve()!=output)
+    if not all_files:
+        raise ValueError("Run directory is empty")
     output.parent.mkdir(exist_ok=True,parents=True)
     with zipfile.ZipFile(output,"w",compression=zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(folder.rglob("*")):
-            if p.is_file() and p.resolve()!=output:z.write(p,p.relative_to(folder))
+        for path in all_files:
+            z.write(path,path.relative_to(folder))
     return output
