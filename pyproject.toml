@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurips2026-work"
+version = "0.1.0"
+description = "Evidence-first reproduction and falsification workspace"
+requires-python = ">=3.10,<3.14"
+dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<3", "requests>=2.31", "pyyaml>=6"]
+
+[project.optional-dependencies]
+research = ["datasets>=3,<5", "huggingface_hub>=0.26", "scipy>=1.11", "matplotlib>=3.8", "tqdm>=4.66"]
+dev = ["pytest>=8", "ruff>=0.9"]
+gpu = ["torch>=2.3"]
+
+[project.scripts]
+n2026 = "research.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["research*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

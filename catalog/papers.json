@@ -1,0 +1,116 @@
+{
+  "source_spreadsheet": "https://docs.google.com/spreadsheets/d/1BjQUJDHowUeom576-qaZ39J0P_KkAVMwz8Ue5AEVHKg/edit",
+  "source_rows_total": 7,
+  "maximum_submitted_papers": 5,
+  "papers": [
+    {
+      "arxiv_id": "2605.01217",
+      "rows": [
+        2
+      ],
+      "original_link": "https://paperswithcode.co/paper/2605.01217",
+      "title": "Asymmetric Invertible Threat: Learning Reversible Privacy Defense for Face Recognition",
+      "code_url": null,
+      "code_status": "unverified",
+      "priorities": [
+        "falsification",
+        "open_artifact",
+        "explainer"
+      ],
+      "experiment": "arfp",
+      "note": "Audit restoration and lossy compression using consented, real images and actual ARFP checkpoints."
+    },
+    {
+      "arxiv_id": "2606.12232",
+      "rows": [
+        3
+      ],
+      "original_link": "https://paperswithcode.co/paper/2606.1223",
+      "original_sheet_id": "2606.1223",
+      "id_correction": "proposed_from_title_and_previous_work; verify official claim",
+      "title": "Re-evaluating Confidence Remasking in Masked Diffusion Language Models",
+      "code_url": "https://github.com/stipefrkovic/remasking-dllm",
+      "code_status": "verified",
+      "priorities": [
+        "falsification",
+        "reproduction",
+        "open_artifact",
+        "community"
+      ],
+      "experiment": "remasking",
+      "note": "Compare WINO/Saber/COVER against Fast-dLLM with matched tokens,NFE,block size and benchmarks."
+    },
+    {
+      "arxiv_id": "2512.06776",
+      "rows": [
+        4
+      ],
+      "original_link": "https://paperswithcode.co/pdf/2512.06776",
+      "title": "From Next-Token to Next-Block: A Principled Adaptation Path for Diffusion LLMs",
+      "code_url": "https://github.com/YuchuanTian/NBDiff",
+      "code_status": "inference_code_verified_training_code_unverified",
+      "priorities": [
+        "open_artifact",
+        "explainer",
+        "workflow",
+        "reproduction"
+      ],
+      "experiment": "nbdiff",
+      "note": "Audit block-size speed-quality and robustness on released weights; do not claim 7B training reproduction."
+    },
+    {
+      "arxiv_id": "2601.22947",
+      "rows": [
+        5
+      ],
+      "original_link": "https://paperswithcode.co/pdf/2601.22947",
+      "title": "Reconsidering Positional Supervision in Masked Diffusion Language Model Training",
+      "code_url": null,
+      "code_status": "unverified",
+      "priorities": [
+        "falsification",
+        "explainer",
+        "open_artifact"
+      ],
+      "experiment": "ctc",
+      "note": "Controlled token-shift evaluation of CE versus alignment-flexible CTC; requires real model outputs."
+    },
+    {
+      "arxiv_id": "2505.23086",
+      "rows": [
+        6
+      ],
+      "original_link": "https://paperswithcode.co/paper/2505.23086",
+      "title": "Equivariant Spherical Transformer for Efficient Molecular Modeling",
+      "code_url": "https://github.com/ajy112/EST",
+      "code_status": "author_private_table5_archive_available_to_user",
+      "priorities": [
+        "reproduction",
+        "falsification",
+        "open_artifact",
+        "explainer",
+        "community"
+      ],
+      "experiment": "est",
+      "note": "Author's exact Table5 symmetry classifier; 2 training examples, no held-out test; five seeds completed."
+    },
+    {
+      "arxiv_id": "2410.22559",
+      "rows": [
+        7,
+        8
+      ],
+      "original_link": "https://paperswithcode.co/pdf/2410.22559",
+      "title": "Disentanglement as Identifiable Pushforward Factorisation",
+      "code_url": null,
+      "code_status": "unverified",
+      "priorities": [
+        "falsification",
+        "explainer",
+        "open_artifact"
+      ],
+      "experiment": "disentangle",
+      "note": "Theorem requires assumptions; evaluate actual decoder Jacobians rather than asserting falsification from noise."
+    }
+  ]
+}
