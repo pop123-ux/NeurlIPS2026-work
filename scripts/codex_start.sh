@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Make standalone installer binaries visible in new RunPod shells.
+export PATH="$HOME/.local/bin:$HOME/bin:$HOME/.codex/bin:$PATH"
 command -v codex >/dev/null || { echo "Install first: bash scripts/install_codex.sh" >&2; exit 2; }
 if [[ -v CODEX_THREAD_ID || -v CODEX_TOOL_CALL_ID ]]; then
  echo "Already inside Codex. Do NOT start a nested Codex process; enter the next instruction in the current UI." >&2
