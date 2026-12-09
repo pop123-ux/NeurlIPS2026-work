@@ -43,3 +43,40 @@ This repository supports actual paper reproduction and falsification, not a demo
 
 ## Codex first prompt — paste directly into the ALREADY OPEN Codex interface
 "Read AGENTS.md and docs/CAMPAIGN.md; run tests; audit the campaign plan; fix any blocking issues; then execute the fastest real pilot jobs with logs and explicit evidence provenance. Never report simulated results as reproduced."
+
+## Official Modal skill — required for Modal operations
+
+The project's local Windows agent may have the official skill installed at
+`.agents/skills/modal/SKILL.md` (created with `modal skills install`).
+**Read that exact local file, plus relevant references, before editing/running
+`tasks/modal_est.py`, `tasks/modal_est_baselines.py`,
+`tasks/modal_arfp.py`, or any other Modal SDK code.** Do not assume the
+repository includes the local `.agents` contents.
+
+On Windows, if `modal skills install`/ `update` reports Unicode
+`charmap codec can't encode` and missing documentation resources, set Python
+UTF-8 mode in the PowerShell session and retry:
+
+```powershell
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
+modal skills update -y
+modal --version
+modal skills show
+Get-Content .\.agents\skills\modal\SKILL.md -Encoding utf8 -TotalCount 80
+```
+
+This error is a **partial documentation download** problem, not a successful
+verification of 171/171 resources. `--no-docs` is a fallback for an
+undamaged core skill, not a fix for missing version-aligned references.
+Check the installed skill version against `modal --version`; use Modal's
+official CLI `--help` and current documentation for any unsupported feature.
+Avoid storing private author ZIPs in the repository or publishing checkpoints.
+
+For the EST Table 5 campaign, first perform preflight, retrieve the existing
+author-source EST Modal archive and audit raw evidence. Only then run
+cost-incurring TFN/MACE pilots/full five-seed comparisons with explicit
+user-approved execution. Maintain the in-sample, author-code-vs-independent-
+baseline distinction in all reports. The Modal skill does not itself provide
+the credentials or private volumes to execute a cloud run.
