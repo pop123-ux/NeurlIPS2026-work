@@ -1,3 +1,5 @@
+> **Status correction after separate EST Modal audit memo (Dec 9):** A provided audit document reports actual 15-fit EST execution on Modal (L4), but **the underlying raw results ZIP, logs, checkpoints, and test outputs have not been independently rechecked in this reconstruction**. This supersedes the older instruction below to blindly rerun EST on Modal. First obtain and audit that archive; then address the registered **Table 5 comparison** with TFN/MACE. See [EST next steps](EST_AFTER_ARFP.md).
+
 # NeurIPS 2026 — final submission sprint (9–13 December)
 
 ## Evidence status, not just status flags
