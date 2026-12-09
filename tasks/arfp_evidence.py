@@ -106,7 +106,7 @@ def main(argv=None):
     if cfg.get("real_author_model") is not True:
         p.error("Only genuine ARFP-model measurements are allowed")
     if cfg.get("permission_to_evaluate") is not True:
-        p.error("Consen(t)/license confirmation required")
+        p.error("Consent/license confirmation required")
     rows=[json.loads(line) for line in args.measurements.read_text(encoding="utf-8").splitlines()
           if line.strip()]
     metrics=analyze(rows,cfg["verification_threshold"],cfg.get("nonce_ber_threshold"),
