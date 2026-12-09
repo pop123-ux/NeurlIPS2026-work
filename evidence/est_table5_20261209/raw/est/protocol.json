@@ -1,0 +1,29 @@
+{
+  "author_archive_sha256": "39a2d9deb1c7cc08a4c0cc6a804ea97585907bb65344d0d2e503b9c3df71c9e2",
+  "author_project_dir": "/root/work/vendor/est_author/est_rotsym_repro",
+  "protocol": "same two training graphs; NO independent test set",
+  "parameters": {
+    "archive": "/mnt/private/est_expressiveness.zip",
+    "folds": [
+      3,
+      10,
+      100
+    ],
+    "data_seeds": [
+      0
+    ],
+    "runs": 5,
+    "epochs": 1500,
+    "lr": 0.0003,
+    "gain": 8192.0,
+    "grid_samples": 64,
+    "channels": 32,
+    "operation": [
+      "est"
+    ],
+    "device": "cuda",
+    "with_tests": true,
+    "run_id": "est_modal_5seed",
+    "execute": true
+  }
+}

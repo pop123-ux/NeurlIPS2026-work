@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/usr/local/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "start_utc": "2026-12-09T16:58:35.023281+00:00",
+  "elapsed_s": 11.515353117,
+  "returncode": 0,
+  "status": "completed",
+  "python": "3.11.18 (main, Oct 26 2026, 22:56:34) [GCC 14.2.0]",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+  "cwd": "/root/work/vendor/est_author/est_rotsym_repro",
+  "torch": "2.4.0+cu121",
+  "cuda": "12.1",
+  "gpu": "NVIDIA L4"
+}

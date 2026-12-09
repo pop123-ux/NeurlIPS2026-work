@@ -1,0 +1,31 @@
+fold,model,seed,data_seed,readout,accuracy_pct,cross_entropy,minimum_logit_margin,source
+3,EST,0,0,author_original,100.0,7.613293419717683e-05,9.468193348975815,Modal EST author ZIP / raw_results.json
+3,EST,1,0,author_original,100.0,0.00010380025999476893,9.14607425930846,Modal EST author ZIP / raw_results.json
+3,EST,2,0,author_original,100.0,8.777689044074135e-05,9.299540446334976,Modal EST author ZIP / raw_results.json
+3,EST,3,0,author_original,100.0,0.0001816488824823557,8.601460309080357,Modal EST author ZIP / raw_results.json
+3,EST,4,0,author_original,100.0,0.00012099055036871755,8.99898945123344,Modal EST author ZIP / raw_results.json
+10,EST,0,0,author_original,100.0,0.00010972468027657079,9.115376725627332,Modal EST author ZIP / raw_results.json
+10,EST,1,0,author_original,100.0,0.00013793370186112133,8.888378919760042,Modal EST author ZIP / raw_results.json
+10,EST,2,0,author_original,100.0,0.0001260329649824172,8.978383592399297,Modal EST author ZIP / raw_results.json
+10,EST,3,0,author_original,100.0,9.391182558226405e-05,9.259883136842934,Modal EST author ZIP / raw_results.json
+10,EST,4,0,author_original,100.0,0.00014477439234342844,8.837612092522642,Modal EST author ZIP / raw_results.json
+3,TFN,0,0,original,50.0,0.6931471805599453,-4.440892098500626e-16,Modal TFN/MACE pinned independent baseline
+3,TFN,1,0,original,50.0,0.6931471805599454,-5.551115123125783e-16,Modal TFN/MACE pinned independent baseline
+3,TFN,2,0,original,50.0,0.6931471805599453,-2.220446049250313e-16,Modal TFN/MACE pinned independent baseline
+3,TFN,3,0,original,100.0,0.6931471805599452,0.0,Modal TFN/MACE pinned independent baseline
+3,TFN,4,0,original,50.0,0.6931471805599454,-1.1102230246251565e-16,Modal TFN/MACE pinned independent baseline
+3,MACE,0,0,original,50.0,0.6931471805599454,-2.733480108929598e-12,Modal TFN/MACE pinned independent baseline
+3,MACE,1,0,original,50.0,0.6931471805599458,-2.993161274389422e-13,Modal TFN/MACE pinned independent baseline
+3,MACE,2,0,original,50.0,0.6931471805599452,-1.5941692410592623e-11,Modal TFN/MACE pinned independent baseline
+3,MACE,3,0,original,50.0,0.6931471805599446,-1.6977530492567894e-12,Modal TFN/MACE pinned independent baseline
+3,MACE,4,0,original,50.0,0.6931471805599454,-3.721911667753375e-12,Modal TFN/MACE pinned independent baseline
+10,TFN,0,0,original,100.0,0.6931471805599452,2.220446049250313e-16,Modal TFN/MACE pinned independent baseline
+10,TFN,1,0,original,0.0,0.6931471805599456,-8.881784197001252e-16,Modal TFN/MACE pinned independent baseline
+10,TFN,2,0,original,50.0,0.6931471805599453,-8.881784197001252e-16,Modal TFN/MACE pinned independent baseline
+10,TFN,3,0,original,50.0,0.6931471805599454,-6.661338147750939e-16,Modal TFN/MACE pinned independent baseline
+10,TFN,4,0,original,50.0,0.6931471805599452,-2.220446049250313e-16,Modal TFN/MACE pinned independent baseline
+10,MACE,0,0,original,50.0,0.693147180559945,-2.2688739775844624e-11,Modal TFN/MACE pinned independent baseline
+10,MACE,1,0,original,50.0,0.6931471805599452,-1.119465631305161e-11,Modal TFN/MACE pinned independent baseline
+10,MACE,2,0,original,50.0,0.693147180559944,-1.581099695613375e-10,Modal TFN/MACE pinned independent baseline
+10,MACE,3,0,original,50.0,0.6931471805599457,-7.37365724035044e-12,Modal TFN/MACE pinned independent baseline
+10,MACE,4,0,original,50.0,0.6931471805599464,-1.696065510259359e-11,Modal TFN/MACE pinned independent baseline

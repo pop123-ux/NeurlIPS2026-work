@@ -1,0 +1,23 @@
+Genuine baseline model fits: 20
+Original models from https://github.com/chaitjo/geometric-gnn-dojo.git @ pinned e1c710ec8016cabe547f696bfc9cfdc259a46b91
+Author generator and SAME two training graphs; no held-out test.
+tfn 3 0 original accuracy 50.0 margin -4.440892098500626e-16
+tfn 3 1 original accuracy 50.0 margin -5.551115123125783e-16
+tfn 3 2 original accuracy 50.0 margin -2.220446049250313e-16
+tfn 3 3 original accuracy 100.0 margin 0.0
+tfn 3 4 original accuracy 50.0 margin -1.1102230246251565e-16
+mace 3 0 original accuracy 50.0 margin -2.733480108929598e-12
+mace 3 1 original accuracy 50.0 margin -2.993161274389422e-13
+mace 3 2 original accuracy 50.0 margin -1.5941692410592623e-11
+mace 3 3 original accuracy 50.0 margin -1.6977530492567894e-12
+mace 3 4 original accuracy 50.0 margin -3.721911667753375e-12
+tfn 10 0 original accuracy 100.0 margin 2.220446049250313e-16
+tfn 10 1 original accuracy 0.0 margin -8.881784197001252e-16
+tfn 10 2 original accuracy 50.0 margin -8.881784197001252e-16
+tfn 10 3 original accuracy 50.0 margin -6.661338147750939e-16
+tfn 10 4 original accuracy 50.0 margin -2.220446049250313e-16
+mace 10 0 original accuracy 50.0 margin -2.2688739775844624e-11
+mace 10 1 original accuracy 50.0 margin -1.119465631305161e-11
+mace 10 2 original accuracy 50.0 margin -1.581099695613375e-10
+mace 10 3 original accuracy 50.0 margin -7.37365724035044e-12
+mace 10 4 original accuracy 50.0 margin -1.696065510259359e-11

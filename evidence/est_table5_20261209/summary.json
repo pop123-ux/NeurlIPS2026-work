@@ -1,0 +1,210 @@
+{
+  "paper_id": "2505.23086",
+  "registered_claim": "Table 5 3-/10-fold EST vs TFN/MACE L=1",
+  "verdict": "CONSISTENT_WITH_TABLE_5_UNDER_INDEPENDENT_MATCHED_BASELINES_NOT_AUTHOR_EXACT",
+  "est_audit": {
+    "archive": "outputs\\est_modal_5seed_results.zip",
+    "sha256": "4c236bf6c30f91c34746ca286d606432a257c5810f09d35fdca0ada484df37e1",
+    "memo_hash_matches": true,
+    "record_count": 15,
+    "checkpoint_count": 15,
+    "fold_seed_data_pairs": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        0
+      ],
+      [
+        3,
+        4,
+        0
+      ],
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        10,
+        1,
+        0
+      ],
+      [
+        10,
+        2,
+        0
+      ],
+      [
+        10,
+        3,
+        0
+      ],
+      [
+        10,
+        4,
+        0
+      ],
+      [
+        100,
+        0,
+        0
+      ],
+      [
+        100,
+        1,
+        0
+      ],
+      [
+        100,
+        2,
+        0
+      ],
+      [
+        100,
+        3,
+        0
+      ],
+      [
+        100,
+        4,
+        0
+      ]
+    ],
+    "coverage_3_10_100_5seeds": true,
+    "all_final_train_accuracy_100": true,
+    "history_lengths_present": [
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500
+    ],
+    "all_histories_1500_if_available": true,
+    "author_sha_in_protocol": "39a2d9deb1c7cc08a4c0cc6a804ea97585907bb65344d0d2e503b9c3df71c9e2",
+    "protocol_source_matches_expected": true,
+    "private_author_file_sha": "39a2d9deb1c7cc08a4c0cc6a804ea97585907bb65344d0d2e503b9c3df71c9e2",
+    "private_author_file_matches_expected": true,
+    "subprocess_checks": {
+      "numerical_tests_returncode_zero": true,
+      "numerical_tests_full_log_exists_nonempty": true,
+      "benchmark_returncode_zero": true,
+      "benchmark_full_log_exists_nonempty": true,
+      "numerical_tests_logged_OK": true
+    },
+    "numerical_tests_logged_count": 5,
+    "archive_entry_count": 22,
+    "in_sample_only": true,
+    "checks_sufficient_for_est_run_acceptance": true,
+    "remaining_uncertainty": [
+      "This is a two-example in-sample fit, not a held-out molecular benchmark.",
+      "Actual checkpoints are counted and ZIP CRC checked; model-weight equivalence is not proven by name/count."
+    ]
+  },
+  "baseline_audit": {
+    "archive": "outputs\\est_modal_controls_5seed.zip",
+    "sha256": "9f909adce2d57c0566bdbfcc529d72146b66aa5c97737a4c01bbd952ca51e54e",
+    "record_count": 20,
+    "coverage_20_expected": true,
+    "checkpoint_count": 20,
+    "per_fit_metrics_json_count": 20,
+    "source_sha_matches_author": true,
+    "baseline_repo_revision": "e1c710ec8016cabe547f696bfc9cfdc259a46b91",
+    "baseline_repo_commit_matches_pin": true,
+    "modal_and_training_config_provenance_ok": true,
+    "per_fit_metrics_parsed_and_nonempty": true,
+    "aggregation_backend": "portable_torch_index_add_sum",
+    "modal_launcher_exit_code_zero": true,
+    "modal_launcher_log_nonempty": true,
+    "original_joshi_baselines_not_est_author_exact_recipe": true,
+    "evidence_complete": true
+  },
+  "groups": [
+    {
+      "fold": 3,
+      "model": "EST",
+      "n": 5,
+      "mean_accuracy_pct": 100.0,
+      "sd_accuracy_pct": 0.0,
+      "mean_minimum_logit_margin": 9.10285156298661,
+      "positive_margin_fits": 5,
+      "margin_observations": 5
+    },
+    {
+      "fold": 3,
+      "model": "MACE",
+      "n": 5,
+      "mean_accuracy_pct": 50.0,
+      "sd_accuracy_pct": 0.0,
+      "mean_minimum_logit_margin": -4.878830672794265e-12,
+      "positive_margin_fits": 0,
+      "margin_observations": 5
+    },
+    {
+      "fold": 3,
+      "model": "TFN",
+      "n": 5,
+      "mean_accuracy_pct": 60.0,
+      "sd_accuracy_pct": 22.360679774997898,
+      "mean_minimum_logit_margin": -2.6645352591003756e-16,
+      "positive_margin_fits": 0,
+      "margin_observations": 5
+    },
+    {
+      "fold": 10,
+      "model": "EST",
+      "n": 5,
+      "mean_accuracy_pct": 100.0,
+      "sd_accuracy_pct": 0.0,
+      "mean_minimum_logit_margin": 9.01592689343045,
+      "positive_margin_fits": 5,
+      "margin_observations": 5
+    },
+    {
+      "fold": 10,
+      "model": "MACE",
+      "n": 5,
+      "mean_accuracy_pct": 50.0,
+      "sd_accuracy_pct": 0.0,
+      "mean_minimum_logit_margin": -4.326553559863555e-11,
+      "positive_margin_fits": 0,
+      "margin_observations": 5
+    },
+    {
+      "fold": 10,
+      "model": "TFN",
+      "n": 5,
+      "mean_accuracy_pct": 50.0,
+      "sd_accuracy_pct": 35.35533905932738,
+      "mean_minimum_logit_margin": -4.884981308350689e-16,
+      "positive_margin_fits": 0,
+      "margin_observations": 5
+    }
+  ],
+  "in_sample_two_examples": true,
+  "original_author_tf_mace_recipe_recovered": false
+}

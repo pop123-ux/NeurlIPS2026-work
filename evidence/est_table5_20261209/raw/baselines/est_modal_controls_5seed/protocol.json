@@ -1,0 +1,37 @@
+{
+  "author_archive_sha256": "39a2d9deb1c7cc08a4c0cc6a804ea97585907bb65344d0d2e503b9c3df71c9e2",
+  "task_generator_sha256": "477628d78bdf005f9fa905b56277c967b163877eb30dff06767bdbe02b7d205c",
+  "baseline_repository": "https://github.com/chaitjo/geometric-gnn-dojo.git",
+  "baseline_commit": "e1c710ec8016cabe547f696bfc9cfdc259a46b91",
+  "source_tfn_sha256": "e5ee0d3d4d7d295f8562d5320b4e06d2e1c94f0442f3f8fa32307ba948e8a9f1",
+  "source_mace_sha256": "806af99d0045cd24cb97e801b8e2d9a133755d4900f5a170d37cd42ec88eaaf3",
+  "aggregation_backend": "portable_torch_index_add_sum",
+  "configuration": {
+    "archive": "/mnt/private/est_expressiveness.zip",
+    "folds": [
+      3,
+      10
+    ],
+    "models": [
+      "tfn",
+      "mace"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "readouts": [
+      "original"
+    ],
+    "data_seed": 0,
+    "epochs": 1500,
+    "lr": 0.0003,
+    "device": "cuda",
+    "run_id": "est_modal_controls_5seed",
+    "execute": true
+  },
+  "scientific_scope": "two-example train-set fitting; matched but not authors' unreleased TFN/MACE script"
+}

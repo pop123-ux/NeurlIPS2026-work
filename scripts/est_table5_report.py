@@ -318,7 +318,8 @@ def render_markdown(summary, groups):
              f"**Scientific status:** {summary['verdict']}", "",
              "Reported Table 5: EST 100%, TFN/MACE 50% for the targeted 3-/10-fold cases.",
              "The present results are *in-sample binary classification of two training graphs*, not generalization.",
-             "The pinned public TFN/MACE source is a matched independent protocol, not the unreleased exact EST-paper baseline recipe.", "",
+             "The pinned public TFN/MACE source is a matched independent protocol, not the unreleased exact EST-paper baseline recipe.",
+             "The conclusion concerns lack of meaningful baseline separation, not exact reproduction of every reported 50% argmax accuracy: floating-point ties can change accuracy on two examples.", "",
              "| Symmetry order | Model | Independent seeds | Accuracy mean ± SD (%) | Mean minimum logit margin | Positive-margin fits |", "|---|---|---:|---:|---:|---:|"]
     for g in groups:
         sd = g["sd_accuracy_pct"]
@@ -363,14 +364,14 @@ def main(argv=None):
     if a.output.exists():
         p.error("Refusing to overwrite existing report directory")
     a.output.mkdir(parents=True, exist_ok=False)
-    (a.output / "summary.json").write_text(json.dumps(result, indent=2)+"\n")
-    with (a.output / "measurements.csv").open("w", newline="") as f:
+    (a.output / "summary.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
+    with (a.output / "measurements.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(all_rows[0].keys()))
         writer.writeheader(); writer.writerows(all_rows)
-    with (a.output / "table5_comparison.csv").open("w", newline="") as f:
+    with (a.output / "table5_comparison.csv").open("w", newline="", encoding="utf-8") as f:
         writer=csv.DictWriter(f, fieldnames=list(groups[0].keys()))
         writer.writeheader(); writer.writerows(groups)
-    (a.output / "REPORT.md").write_text(render_markdown(result,groups))
+    (a.output / "REPORT.md").write_text(render_markdown(result,groups), encoding="utf-8")
     print(json.dumps({"report": str(a.output), "verdict": claim, "models": len(groups),
                       "est_measured_fits": len(est_rows), "baseline_measured_fits": len(base_rows)}, indent=2))
     return 0 if claim.startswith("CONSISTENT") else 2

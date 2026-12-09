@@ -1,0 +1,10 @@
+test_bandlimited_roundtrip (test_rotsym.RotSymTests.test_bandlimited_roundtrip) ... ok
+test_constructed_est_has_a_resolved_100fold_gap (test_rotsym.RotSymTests.test_constructed_est_has_a_resolved_100fold_gap) ... ok
+test_linear_control_loses_100fold_orientation (test_rotsym.RotSymTests.test_linear_control_loses_100fold_orientation) ... ok
+test_reject_undersampling (test_rotsym.RotSymTests.test_reject_undersampling) ... ok
+test_sharp_attention_is_batch_and_leaf_permutation_consistent (test_rotsym.RotSymTests.test_sharp_attention_is_batch_and_leaf_permutation_consistent) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.073s
+
+OK
