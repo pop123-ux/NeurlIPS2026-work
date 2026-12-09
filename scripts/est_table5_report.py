@@ -180,7 +180,8 @@ def est_audit(path, author_path=None):
             ],
         }
         report["checks_sufficient_for_est_run_acceptance"] = (
-            report["coverage_3_10_100_5seeds"] and report["checkpoint_count"] == 15
+            report["memo_hash_matches"] and report["coverage_3_10_100_5seeds"]
+            and report["checkpoint_count"] == 15
             and report["protocol_source_matches_expected"]
             and all(value is True for value in run_checks.values())
             and tests_ran == 5
@@ -233,6 +234,27 @@ def baseline_audit(path):
         fpaths = a.names_end("modal_driver.log")
         logs = [x for x in a.names if x.endswith("/metrics.json")]
         exit0 = launch.get("exit_code") == 0
+        pinned_commit = "e1c710ec8016cabe547f696bfc9cfdc259a46b91"
+        source_commit_ok = prot.get("baseline_commit") == pinned_commit
+        modal_provenance_ok = (
+            launch.get("platform") == "Modal"
+            and launch.get("mode") == "FIVE-SEED MATCHED BASELINES"
+            and isinstance(launch.get("gpu"), str) and bool(launch.get("gpu"))
+            and isinstance(launch.get("command"), list)
+            and "tasks/est_baselines.py" in launch.get("command", [])
+            and "--execute" in launch.get("command", [])
+            and str(prot.get("configuration", {}).get("epochs", "")) == "1500"
+        )
+        per_fit_files_verified = False
+        if len(logs) == 20:
+            per_fit = [json.loads(a.zf.read(name)) for name in logs]
+            # Author-derived, saved per-fit run records, not empty JSON placeholders.
+            per_fit_files_verified = all(
+                isinstance(x, dict)
+                and isinstance(x.get("final"), dict)
+                and isinstance(x.get("history"), list) and len(x["history"]) > 0
+                and x.get("model") in ("TFN", "MACE") for x in per_fit
+            )
         report = {
             "archive": str(path), "sha256": a.digest, "record_count": len(records),
             "coverage_20_expected": seen == expected,
@@ -240,6 +262,9 @@ def baseline_audit(path):
             "per_fit_metrics_json_count": len(logs),
             "source_sha_matches_author": prot.get("author_archive_sha256") == AUTHOR_SHA,
             "baseline_repo_revision": prot.get("baseline_commit"),
+            "baseline_repo_commit_matches_pin": source_commit_ok,
+            "modal_and_training_config_provenance_ok": modal_provenance_ok,
+            "per_fit_metrics_parsed_and_nonempty": per_fit_files_verified,
             "aggregation_backend": prot.get("aggregation_backend"),
             "modal_launcher_exit_code_zero": exit0,
             "modal_launcher_log_nonempty": len(fpaths) == 1 and len(a.zf.read(fpaths[0])) > 0,
@@ -248,6 +273,7 @@ def baseline_audit(path):
         report["evidence_complete"] = (
             report["coverage_20_expected"] and len(chkpts) == 20
             and len(logs) == 20 and report["source_sha_matches_author"]
+            and source_commit_ok and modal_provenance_ok and per_fit_files_verified
             and exit0 and report["modal_launcher_log_nonempty"]
         )
         return report, parsed
