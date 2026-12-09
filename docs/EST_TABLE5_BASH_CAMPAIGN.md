@@ -78,3 +78,23 @@ The author supplied the code with usage instructions and extreme-case references
 - No synthetic graphs/results are included in publication artifacts.
 - The 50% baseline output is evaluated with margins and cross-entropy to avoid treating floating-point ties as a meaningful model success.
 - A candidate discrepancy triggers protocol reinspection, not an automatic falsification verdict.
+
+## Windows PowerShell (no Bash or WSL)
+
+Use the native [PowerShell campaign runner](../scripts/est_table5_pipeline.ps1) from the root of your Windows clone:
+
+```powershell
+git pull origin main
+python -m pip install "modal>=1,<2"
+modal setup
+
+.\scripts\est_table5_pipeline.ps1 -Mode preflight
+.\scripts\est_table5_pipeline.ps1 -Mode fetch-est
+.\scripts\est_table5_pipeline.ps1 -Mode audit-est
+.\scripts\est_table5_pipeline.ps1 -Mode pilot -Execute
+.\scripts\est_table5_pipeline.ps1 -Mode full -Execute
+.\scripts\est_table5_pipeline.ps1 -Mode fetch-baselines
+.\scripts\est_table5_pipeline.ps1 -Mode report
+```
+
+Or, after verifying the private inputs: `.\scripts\est_table5_pipeline.ps1 -Mode all -Execute`. The `-Execute` flag is required for GPU stages. The PowerShell script uses the same private Modal Volumes and Python evaluators as the Bash version. If Windows blocks local scripts, review your PowerShell execution policy and run in an authorized environment. The PowerShell wrapper has not been executed against your private Modal workspace from this chat.
