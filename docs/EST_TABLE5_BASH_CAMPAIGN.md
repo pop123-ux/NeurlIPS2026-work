@@ -98,3 +98,25 @@ modal setup
 ```
 
 Or, after verifying the private inputs: `.\scripts\est_table5_pipeline.ps1 -Mode all -Execute`. The `-Execute` flag is required for GPU stages. The PowerShell script uses the same private Modal Volumes and Python evaluators as the Bash version. If Windows blocks local scripts, review your PowerShell execution policy and run in an authorized environment. The PowerShell wrapper has not been executed against your private Modal workspace from this chat.
+
+### Python 3.14 Modal deprecation warnings on Windows PowerShell
+
+If `py -m modal` prints a `WindowsSelectorEventLoopPolicy`
+`DeprecationWarning`, that warning alone does not mean Modal failed.
+Windows PowerShell 5.1 can turn harmless native stderr into
+`NativeCommandError` when `$ErrorActionPreference='Stop'`. The PowerShell
+runner now scopes `$ErrorActionPreference='Continue'` around native
+`py -m modal` calls and explicitly checks nonzero exit codes afterward.
+
+You can also suppress just this upstream warning for the current session:
+
+```powershell
+$env:PYTHONWARNINGS = 'ignore::DeprecationWarning:modal._utils.async_utils'
+py -m modal --version
+py -m modal volume ls neurips-est-private-inputs
+git pull origin main
+.\scripts\est_table5_pipeline.ps1 -Mode preflight
+```
+
+This does not create missing private Volumes or authenticate Modal;
+those errors still return nonzero exit codes and stop the runner.
