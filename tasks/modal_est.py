@@ -29,10 +29,11 @@ image=(
         "opt-einsum==3.4.0","opt-einsum-fx==0.1.4",
         "scikit-learn==1.7.1","tqdm==4.66.4","pandas>=2.2,<3"
     )
+    # Image build directives must precede add_local_dir mounts (Modal SDK requirement).
+    .workdir("/root/work")
     .add_local_dir("research","/root/work/research")
     .add_local_dir("tasks","/root/work/tasks")
     .add_local_dir("catalog","/root/work/catalog")
-    .workdir("/root/work")
 )
 inputs=modal.Volume.from_name("neurips-est-private-inputs",create_if_missing=True)
 outputs=modal.Volume.from_name("neurips-est-repro-output",create_if_missing=True)
