@@ -87,3 +87,20 @@ The **official hackathon claim is Table 3 on LFW** (ARFP vs Chameleon/Fawkes aft
 - [Read-only EST raw archive checker](scripts/audit_est_modal_raw.py)
 
 **State: not scientifically reproduced/falsified.** The paper's original checkpoint and exact author code have not been verified publicly; reconstruction code is independently authored. Existing PRISM remains an educational app unless measured evidence is supplied.
+
+## EST Table 5 — Bash + Modal finishing campaign
+
+The full claim requires **author-source EST (already run) plus matched TFN/MACE controls**, not EST-only training accuracy. See [the executable Bash guide](docs/EST_TABLE5_BASH_CAMPAIGN.md).
+
+```bash
+bash scripts/est_table5_pipeline.sh preflight
+bash scripts/est_table5_pipeline.sh fetch-est
+bash scripts/est_table5_pipeline.sh audit-est
+# Paid GPU stages only after checking the raw EST archive:
+bash scripts/est_table5_pipeline.sh pilot --execute
+bash scripts/est_table5_pipeline.sh full --execute
+bash scripts/est_table5_pipeline.sh fetch-baselines
+bash scripts/est_table5_pipeline.sh report
+```
+
+The result checker distinguishes the exact **private EST author-code run** from independently matched but not author-exact TFN/MACE source implementations. It refuses to certify a report from incomplete raw evidence. The code is committed and tested locally; no Modal GPU tasks were launched by ChatGPT while writing it.
