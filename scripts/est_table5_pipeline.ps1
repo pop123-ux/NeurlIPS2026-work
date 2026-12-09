@@ -13,18 +13,37 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-# Windows Python installs may not expose modal.exe on PATH. Use the
-# officially supported Python-module CLI as a fallback, without editing PATH.
+# Windows PowerShell 5.1 can promote benign native stderr (e.g. Modal's Python
+# 3.14 DeprecationWarning) to a terminating NativeCommandError when
+# ErrorActionPreference='Stop'. Scope 'Continue' to native CLI invocations,
+# then check the actual process exit code. Keep 'Stop' for PowerShell itself.
+# A missing modal.exe can be replaced by the equivalent 'py -m modal'.
 if (-not (Get-Command modal -ErrorAction SilentlyContinue)) {
     if (-not (Get-Command py -ErrorAction SilentlyContinue)) {
         throw 'Neither modal.exe nor py.exe is available. Install Python and Modal first.'
     }
-    & py -m modal --version | Out-Host
-    if ($LASTEXITCODE -ne 0) {
-        throw 'Modal is unavailable in the default py environment. Run: py -m pip install --upgrade modal'
+    $modalProbeExit = $null
+    try {
+        $ErrorActionPreference = 'Continue'
+        & py -m modal --version | Out-Host
+        $modalProbeExit = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = 'Stop'
+    }
+    if ($modalProbeExit -ne 0) {
+        throw "Modal is unavailable in the default py environment (exit $modalProbeExit). Run: py -m pip install --upgrade modal"
     }
     function modal {
-        & py -m modal @args
+        $savedErrorActionPreference = $ErrorActionPreference
+        try {
+            # Treat warnings as text, not failure; Invoke-Checked handles exit codes.
+            $ErrorActionPreference = 'Continue'
+            & py -m modal @args
+        }
+        finally {
+            $ErrorActionPreference = $savedErrorActionPreference
+        }
     }
 }
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
