@@ -1,3 +1,5 @@
+> **2026-12-09 update:** The official registered target is **Table 3 (LFW, ARFP vs Chameleon/Fawkes after BINN/CycleGAN/DiffPure)**, not merely a generic cosine-similarity proxy. See [the reconstructed claim-exact protocol and independent reference implementation](ARFP_REPRODUCTION_V2.md) and [the correct PSR scorer](../tasks/arfp_table3.py). The original author's TensorFlow checkpoint/code is not yet verified publicly; the independent PyTorch reconstruction is explicitly **not** the author model.
+
 # ARFP (2605.01217): falsification-to-workflow research track
 
 **Evidence status (2026-12-09): BLOCKED for a genuine reproduction.** Existing PRISM is an educational simulation, not an execution of the original ARFP model. No independently checked real ARFP outputs/checkpoint are yet in this repository. Do not equate any synthetic cloak or illustrative diagram with authors' results.
