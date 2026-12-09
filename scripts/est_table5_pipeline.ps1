@@ -13,6 +13,20 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# Windows Python installs may not expose modal.exe on PATH. Use the
+# officially supported Python-module CLI as a fallback, without editing PATH.
+if (-not (Get-Command modal -ErrorAction SilentlyContinue)) {
+    if (-not (Get-Command py -ErrorAction SilentlyContinue)) {
+        throw 'Neither modal.exe nor py.exe is available. Install Python and Modal first.'
+    }
+    & py -m modal --version | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Modal is unavailable in the default py environment. Run: py -m pip install --upgrade modal'
+    }
+    function modal {
+        & py -m modal @args
+    }
+}
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $RepoRoot
 $EstVolume = if ($env:EST_VOLUME) { $env:EST_VOLUME } else { 'neurips-est-repro-output' }
