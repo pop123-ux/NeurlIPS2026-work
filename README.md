@@ -73,3 +73,17 @@ Or use bash scripts/one_click_runpod.sh pilot for setup + ready tasks + report. 
 New evidence-gated work for **Asymmetric Invertible Threat** (2605.01217): [research protocol](docs/ARFP_FALSIFICATION_AND_WORKFLOW.md), [paired measurements auditor](tasks/arfp_evidence.py), [software-only tests](tests/test_arfp_evidence.py), and [PRISM Evidence Lab](spaces/arfp_evidence_lab/).
 
 **Current status: blocked/inconclusive for reproduction.** Genuine author checkpoint, exact registered claim, licensed inputs, and experimental outputs are prerequisites. Existing PRISM simulation is educational rather than validated ARFP evidence. No claimed falsification, original model scores, identity images, secret keys or fabricated face data are included.
+
+## AIT / ARFP — independent reconstruction and exact claim evaluation
+
+The **official hackathon claim is Table 3 on LFW** (ARFP vs Chameleon/Fawkes after matched BINN, DiffPure, CycleGAN restoration). The previous similarity-threshold auditor is **not** an exact substitute for author-defined PSR = 100% − face-recognition accuracy.
+
+- [Exact claim, original reported values, protocol, and limitations](docs/ARFP_REPRODUCTION_V2.md)
+- [Independent PyTorch KMB/ARAT/ARR reference implementation](tasks/arfp_reference.py) — not the authors' unreleased TensorFlow code
+- [Gated private-data trainer](tasks/arfp_train_independent.py) — no automatic data download or publication
+- [Claim-exact Table 3 PSR auditor](tasks/arfp_table3.py) — needs genuine matched per-sample face-recognition correctness records
+- [Software tests](tests/test_arfp_reconstruction.py) — synthetic tests do NOT establish paper reproduction
+- [After AIT: EST raw-evidence and TFN/MACE completion plan](docs/EST_AFTER_ARFP.md)
+- [Read-only EST raw archive checker](scripts/audit_est_modal_raw.py)
+
+**State: not scientifically reproduced/falsified.** The paper's original checkpoint and exact author code have not been verified publicly; reconstruction code is independently authored. Existing PRISM remains an educational app unless measured evidence is supplied.
