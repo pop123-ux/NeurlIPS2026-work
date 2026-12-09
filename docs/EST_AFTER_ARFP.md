@@ -17,3 +17,13 @@
 5. Keep 100-fold symmetry, grid-resolution sensitivity and self-only cross-orientation attention ablations as **extensions**, not substitutes for Table 5.
 
 **No new EST run was executed while preparing this ARFP reconstruction.**
+### Read-only raw archive inspector
+
+```bash
+python scripts/audit_est_modal_raw.py \
+  --archive inputs/est_modal_5seed_results.zip \
+  --private-author-source inputs/est_expressiveness.zip \
+  --output outputs/est_raw_audit_dec09.json
+```
+
+The script verifies source hashes where available, ZIP CRC, expected checkpoint count, and accessible raw result records. It intentionally marks per-run training histories, numerical unit tests and subprocess exit-code claims **unverified** until the original logs are independently read. A partially verified archive is not the full comparative claim.
