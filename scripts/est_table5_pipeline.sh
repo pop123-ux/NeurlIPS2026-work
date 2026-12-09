@@ -26,7 +26,7 @@ usage() {
 EST Table 5 reproduction commands:
   preflight         No GPU. Check Modal credentials, source volume, local files.
   upload-source     Upload a *privately saved* inputs/est_expressiveness.zip after SHA-256 verification.
-  fetch-est         Download existing original EST Modal result archive to outputs/.
+  reproduce-est --execute  Re-run the exact author EST ZIP on Modal only if necessary (paid GPU).\n  fetch-est         Download existing original EST Modal result archive to outputs/.
   audit-est         Audit raw EST results; never infer original success from memo alone.
   pilot --execute   Run TFN/MACE 50-epoch/seed0 smoke test on L4 (paid GPU).
   full --execute    Run TFN/MACE 1500 epochs x five seeds x n3,n10 (paid GPU).
@@ -95,7 +95,7 @@ preflight() {
   need_modal
   modal --version
   note 'Inspecting private source volume (does not download author source):'
-  modal volume ls "$SOURCE_VOLUME" || die 'Cannot access private source Volume. Run modal setup and check Modal workspace.'
+  local source_inventory\n  source_inventory="$(modal volume ls "$SOURCE_VOLUME")" || die 'Cannot access private source Volume. Run modal setup and check Modal workspace.'\n  printf '%s\\n' "$source_inventory"\n  grep -Fq 'est_expressiveness.zip' <<< "$source_inventory" || die 'Private Modal source Volume is missing est_expressiveness.zip. Use upload-source after checking its SHA-256.'
   note 'Inspecting original EST results volume:'
   modal volume ls "$EST_VOLUME" || die 'Cannot access original EST output Volume.'
   if [[ -f inputs/est_expressiveness.zip ]]; then source_check; note 'Optional locally held author ZIP SHA-256 matches'; fi
@@ -108,7 +108,7 @@ case "$MODE" in
     need_modal; source_check
     modal volume put "$SOURCE_VOLUME" inputs/est_expressiveness.zip /est_expressiveness.zip
     note 'Private author ZIP uploaded to the private Volume only.' ;;
-  fetch-est) fetch_est ;;
+  reproduce-est) need_exec; need_modal; modal run tasks/modal_est.py ;;\n  fetch-est) fetch_est ;;
   audit-est) audit_est ;;
   pilot) need_exec; need_modal; modal run tasks/modal_est_baselines.py --pilot ;;
   full) need_exec; need_modal; modal run tasks/modal_est_baselines.py ;;
