@@ -58,7 +58,7 @@ def build():
             gr.Markdown("## Six independent evidence gates\n"
               "1. **Real source** — author ARFP code and checkpoint revision, not a simulator.\n"
               "2. **Official claim** — exact hackathon metric, comparator and falsification criterion.\n"
-              "3. **Consen(t) + parity** — licensed identities, frozen encoder/gallery/threshold, disjoint splits.\n"
+              "3. **Consent + parity** — licensed identities, frozen encoder/gallery/threshold, disjoint splits.\n"
               "4. **Matched attacker** — document restoration protocol, budget and seeds.\n"
               "5. **Uncertainty** — paired observations, subject-cluster confidence intervals and failures.\n"
               "6. **Verdict** — an in-scope, independently checked contradiction is required.\n\n"
