@@ -66,3 +66,10 @@ Official eligibility is checked programmatically with the dataset Neurips-2026-M
     python scripts/compile_evidence.py
 
 Or use bash scripts/one_click_runpod.sh pilot for setup + ready tasks + report. Consult AGENTS.md to use Codex CLI (`bash scripts/install_codex.sh`, then `bash scripts/codex_start.sh`). Actual model-specific prerequisites and their independent environments are described in docs/CAMPAIGN.md. Full takes substantially more compute, runs jobs sequentially and may be blocked by missing official checkpoints.
+
+
+## ARFP falsification and PRISM workflow track
+
+New evidence-gated work for **Asymmetric Invertible Threat** (2605.01217): [research protocol](docs/ARFP_FALSIFICATION_AND_WORKFLOW.md), [paired measurements auditor](tasks/arfp_evidence.py), [software-only tests](tests/test_arfp_evidence.py), and [PRISM Evidence Lab](spaces/arfp_evidence_lab/).
+
+**Current status: blocked/inconclusive for reproduction.** Genuine author checkpoint, exact registered claim, licensed inputs, and experimental outputs are prerequisites. Existing PRISM simulation is educational rather than validated ARFP evidence. No claimed falsification, original model scores, identity images, secret keys or fabricated face data are included.
