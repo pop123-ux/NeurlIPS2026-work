@@ -80,3 +80,30 @@ cost-incurring TFN/MACE pilots/full five-seed comparisons with explicit
 user-approved execution. Maintain the in-sample, author-code-vs-independent-
 baseline distinction in all reports. The Modal skill does not itself provide
 the credentials or private volumes to execute a cloud run.
+
+## Remasking-dLLM reproduction — official-source campaign
+
+Read `docs/REMASKING_REPRO_2026.md`, `scripts/remasking_repro.py`,
+`tasks/modal_remasking.py`, and `tests/test_remasking_repro.py` before
+starting any new remasking evaluation.
+
+- Audit the preserved older RunPod remasking evidence first, if its archives
+  are accessible; `runs/` is gitignored and cannot be inferred from GitHub.
+- Source pin: `stipefrkovic/remasking-dllm@6a646da4a1c1a8b4fe93289dc075ebcd3e6dd160`.
+  Preserve exact LLaDA model revision from the restored protocol when known.
+- Start with CPU-only unit tests and dry plans, followed by at most **four**
+  eight-question pilot cells on Modal after cost authorization.
+- Only consider the 60-cell five-seed reduced-scale grid after pilot metrics,
+  paired sample accuracy, forward-pass NFEs and WINO flip-flop logs are reviewed.
+  A sample size of 64 is NOT a full GSM8K reproduction.
+- The Modal launcher is capped to 1–8 NEW GPU cells per invocation, never
+  auto-loop the complete campaign. The `--execute` flag is mandatory for GPU.
+- Fast-dLLM is the authors' `wino` decoder with `threshold_back=0.0`;
+  WINO uses `threshold_back=0.8`. Saber/COVER do not share lambda sweeps.
+- Use the existing **local** Modal agent skill before SDK changes; the local
+  Windows CLI is `py -m modal` if `modal.exe` is absent from PATH.
+- NEVER claim a new remasking reproduction or falsification based only on
+  committed scripts, recovery manifests, or the authors' already documented
+  weak short-block gains.
+- Do not invoke a new Codex agent from inside Codex; operate with the existing
+  agent, shell, files and approval controls.
