@@ -30,7 +30,7 @@ UPSTREAM = "https://github.com/stipefrkovic/remasking-dllm"
 SOURCE_COMMIT = "6a646da4a1c1a8b4fe93289dc075ebcd3e6dd160"
 DATASET_REVISION = "740312add88f781978c0658806c59bc2815b9866"
 METHODS = ("fastdllm", "wino", "saber", "cover")
-RESULT_PATTERN = re.compile(r"Results saved to\\s+([^\\r\\n]+\\.jsonl)")
+RESULT_PATTERN = re.compile(r"Results saved to\s+([^\r\n]+\.jsonl)")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 
 
@@ -277,7 +277,7 @@ def run_cell(args, spec, row, vendor, model_path, dataset_path, gold):
     records = load_records(destination, spec["first_n_samples"], gold=gold)
     artifacts = ["results.jsonl", "effective_config.yaml", "full.log", "run.json"]
     if row["method"] == "wino":
-        ff_matches = re.findall(r"FF stats saved to\\s+([^\\r\\n]+\\.jsonl)", log.read_text(encoding="utf-8"))
+        ff_matches = re.findall(r"FF stats saved to\s+([^\r\n]+\.jsonl)", log.read_text(encoding="utf-8"))
         if len(ff_matches) != 1:
             raise RuntimeError(f"Missing official WINO flip-flop trace: {folder}")
         ff_original = (vendor / ff_matches[0].strip()).resolve()
