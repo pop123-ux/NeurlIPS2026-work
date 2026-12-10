@@ -158,3 +158,29 @@ git pull origin main
 All GPU jobs run remotely on Modal, not on the Windows machine. The wrapper
 does not implicitly request paid GPU resources, rerun a completed cell, or
 submit anything to Hugging Face.
+
+## Statistical analysis after downloading evidence
+
+The additional read-only `scripts/remasking_statistics.py` reproduces Wilson
+intervals on each measured condition, five-inference-seed group summaries,
+paired WINO-minus-Fast-dLLM accuracy/NFE deltas, and a **nested bootstrap**
+that resamples both inference seeds and matched questions (default 3,000
+bootstrap draws, frozen RNG seed). It also identifies observed
+accuracy–mean-NFE Pareto nondominated settings **only when all five seeds
+are present**, without interpolation or claiming formal significance.
+
+From a GPU host or Windows after `modal volume get`, with the actual
+campaign folder downloaded locally and its `protocol.json` intact:
+
+```powershell
+py scripts/remasking_statistics.py --in-dir .\outputs\remasking_pilot\llada_pilot_n8
+```
+
+Check the actual download directory name before invoking. The command writes
+a distinct `analysis/` directory and never overwrites a previous analysis.
+Outputs: `analysis.json`, `REPORT.md`, `by_seed.csv`,
+`frontier.csv`, and `paired_bootstrap.csv`.
+
+The *first 64 GSM8K questions* and five inference seeds do not establish the
+paper's full-test accuracy. Multi-setting comparisons must be interpreted
+with the actual NFE budget, not only with accuracy percentages.
