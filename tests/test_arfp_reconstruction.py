@@ -2,7 +2,12 @@
 from pathlib import Path
 import importlib.util
 import unittest
-import torch
+try:
+    import torch
+except ModuleNotFoundError as e:
+    if e.name != 'torch':
+        raise
+    raise unittest.SkipTest('ARFP reconstruction tests require optional PyTorch; run in a torch-enabled environment') from e
 
 ROOT=Path(__file__).resolve().parents[1]
 def mod(path, name):
