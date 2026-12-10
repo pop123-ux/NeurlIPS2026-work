@@ -184,6 +184,9 @@ def effective_yaml(vendor, row, args, destination):
         if cfg["method_args"]["wino"]["threshold_back"] != expected_back:
             raise ValueError(f"{row['method']} back-threshold is not the expected {expected_back}")
         cfg["method_args"]["wino"]["threshold"] = row["threshold"]
+        if row["method"] == "wino":
+            # Official decoder's per-token reacceptance trace; doesn't change logits.
+            cfg["method_args"]["wino"]["extra_ff_stats"] = True
     elif row["threshold"] is not None:
         raise ValueError("Saber/COVER must not have a WINO lambda threshold")
     cfg["config_name"] = "repro_" + cell_id(row)
@@ -202,7 +205,10 @@ def read_completed(folder, row, spec, gold=None):
     if info.get("cell") != row or info.get("source_commit") != spec["source_commit"] or info.get("samples") != spec["first_n_samples"]:
         raise ValueError(f"Protocol drift in completed cell {folder}")
     files = info.get("sha256", {})
-    if not isinstance(files, dict) or set(files) != {"results.jsonl", "effective_config.yaml", "full.log", "run.json"}:
+    required = {"results.jsonl", "effective_config.yaml", "full.log", "run.json"}
+    if row["method"] == "wino":
+        required.add("flipflop.jsonl")
+    if not isinstance(files, dict) or set(files) != required:
         raise ValueError("Incomplete manifest")
     for rel, digest in files.items():
         dest = folder / rel
@@ -212,6 +218,10 @@ def read_completed(folder, row, spec, gold=None):
     if run_info.get("returncode") != 0:
         raise ValueError(f"Failed run incorrectly marked complete: {folder}")
     raw = load_records(folder / "results.jsonl", spec["first_n_samples"], gold=gold)
+    if row["method"] == "wino":
+        ff_rows = [json.loads(v) for v in (folder / "flipflop.jsonl").read_text(encoding="utf-8").splitlines()]
+        if [v.get("dataset_idx") for v in ff_rows] != list(range(spec["first_n_samples"])):
+            raise ValueError(f"WINO trace sample indices invalid in {folder}")
     return info, raw
 
 
@@ -265,11 +275,22 @@ def run_cell(args, spec, row, vendor, model_path, dataset_path, gold):
     destination = folder / "results.jsonl"
     shutil.copyfile(original, destination)
     records = load_records(destination, spec["first_n_samples"], gold=gold)
+    artifacts = ["results.jsonl", "effective_config.yaml", "full.log", "run.json"]
+    if row["method"] == "wino":
+        ff_matches = re.findall(r"FF stats saved to\\s+([^\\r\\n]+\\.jsonl)", log.read_text(encoding="utf-8"))
+        if len(ff_matches) != 1:
+            raise RuntimeError(f"Missing official WINO flip-flop trace: {folder}")
+        ff_original = (vendor / ff_matches[0].strip()).resolve()
+        ff_original.relative_to((vendor / "results").resolve())
+        shutil.copyfile(ff_original, folder / "flipflop.jsonl")
+        ff_rows = [json.loads(v) for v in (folder / "flipflop.jsonl").read_text(encoding="utf-8").splitlines()]
+        if [v.get("dataset_idx") for v in ff_rows] != list(range(spec["first_n_samples"])):
+            raise ValueError(f"WINO trace sample indices invalid: {folder}")
+        artifacts.append("flipflop.jsonl")
     write_json(folder / "condition.json",
                dict(cell=row, samples=len(records), source_commit=spec["source_commit"],
                     gold_checked=True, source_result=str(original.relative_to(vendor)),
-                    sha256={s: sha256(folder / s) for s in
-                            ("results.jsonl", "effective_config.yaml", "full.log", "run.json")}))
+                    sha256={s: sha256(folder / s) for s in artifacts}))
     print("VERIFIED", cell_id(row), flush=True)
 
 
