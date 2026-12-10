@@ -36,7 +36,7 @@ if (-not (Get-Command py -ErrorAction SilentlyContinue)) {
 }
 
 if ($Mode -eq 'volumes') {
-    Invoke-Py @('-m','modal','volume','ls','neurips-remasking-evidence')
+    Invoke-Py -Arguments @('-m','modal','volume','ls','neurips-remasking-evidence')
     return
 }
 
@@ -45,10 +45,10 @@ if ($ModelRevision -notmatch '^[0-9a-f]{40}$') {
 }
 
 if ($Mode -eq 'preflight') {
-    Invoke-Py @('-m','pytest','-q','tests/test_remasking_repro.py')
-    Invoke-Py @('scripts/remasking_repro.py','plan',
+    Invoke-Py -Arguments @('-m','pytest','-q','tests/test_remasking_repro.py')
+    Invoke-Py -Arguments @('scripts/remasking_repro.py','plan',
                '--phase','pilot','--model-revision',$ModelRevision,'--samples','8')
-    Invoke-Py @('-m','modal','--version')
+    Invoke-Py -Arguments @('-m','modal','--version')
     Write-Host '[Remasking] Local tests and dry-plan finished. No paid GPU launched.'
     return
 }
@@ -60,7 +60,7 @@ if ($Mode -eq 'five-seed' -and $Samples -lt 64) {
     Write-Warning 'Below 64 questions per condition: exploratory only, weak statistical power.'
 }
 
-Invoke-Py @('scripts/remasking_repro.py','plan',
+Invoke-Py -Arguments @('scripts/remasking_repro.py','plan',
            '--phase',$Mode,'--model-revision',$ModelRevision,'--samples',"$Samples")
 
 $arguments = @('-m','modal','run','tasks/modal_remasking.py',
@@ -71,5 +71,5 @@ if ($Execute) {
     Write-Warning "BILLED MODAL EXECUTION: maximum $LimitConditions new conditions on A100-80GB; confirm your account budget."
     $arguments += '--execute'
 }
-Invoke-Py $arguments
+Invoke-Py -Arguments $arguments
 if (-not $Execute) { Write-Host '[Remasking] Dry plan only. Re-run with -Execute to authorize a paid batch.' }
