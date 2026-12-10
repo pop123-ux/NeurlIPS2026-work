@@ -349,16 +349,36 @@ def audit(args, spec, gold=None):
         else:
             done.append((row, found[1]))
     conditions, pairs = aggregate(done, spec)
+    mechanism = []
+    for row, _ in done:
+        if row["method"] != "wino":
+            continue
+        ff_path = out / cell_id(row) / "flipflop.jsonl"
+        events = []
+        for line in ff_path.read_text(encoding="utf-8").splitlines():
+            item = json.loads(line)
+            if not isinstance(item.get("remasks"), list):
+                raise ValueError(f"Invalid official FF trace: {ff_path}")
+            for event in item["remasks"]:
+                if not isinstance(event.get("is_flipflop"), bool):
+                    raise ValueError(f"Invalid flip-flop event: {ff_path}")
+                events.append(event)
+        flips = sum(int(e["is_flipflop"]) for e in events)
+        mechanism.append(dict(row, reaccepted_events=len(events), flipflop_events=flips,
+                              different_token_events=len(events)-flips,
+                              flipflop_fraction=(flips / len(events) if events else None)))
     report = dict(paper="2606.12232", phase=spec["phase"], samples=spec["first_n_samples"],
                   completed_cells=len(done), expected_cells=len(spec["cells"]), pending=pending,
                   full_condition_coverage=len(done) == len(spec["cells"]),
                   gold_rechecked=gold is not None, conditions=conditions, paired=pairs,
+                  mechanism=mechanism,
                   scientific_warning="Reduced first-N GSM8K is not a full-dataset reproduction. "
                     "Five inference RNG seeds are not five independently trained models. "
                     "Different NFE budgets cannot be compared as equal-compute.")
     write_json(out / "summary.json", report)
     write_csv(out / "conditions.csv", conditions)
     write_csv(out / "paired.csv", pairs)
+    write_csv(out / "mechanism.csv", mechanism)
     print(json.dumps({k: report[k] for k in ("completed_cells", "expected_cells", "full_condition_coverage", "gold_rechecked", "pending")}, indent=2))
     return report
 
