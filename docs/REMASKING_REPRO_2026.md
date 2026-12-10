@@ -130,3 +130,31 @@ After a run, the runner creates:
 Never copy private recovered HF caches, private model snapshots, tokens, user paths or personal author mail into a public repo. Publish only validated, appropriately licensed measurement summaries and redacted genuine logs. For the hackathon, the scientific classification must be **reproduced, contradicted or inconclusive** according to the actual registered claim; the paper's own acknowledged failure mode is not automatically a novel falsification.
 
 The current scripts have no evidence of completing a new remasking campaign until an actual `run --execute` succeeds and `summary.json` records it. All new code paths default to safe dry-run.
+
+## Native PowerShell wrapper for Codex
+
+The wrapper `scripts/remasking_modal.ps1` automatically uses `py -m modal`, sets
+UTF-8/warning environment variables, tests the local CLI, and keeps paid
+execution behind `-Execute`. It is preferred on the user's Windows PC:
+
+```powershell
+cd E:\NeurlIPS2026-work
+git pull origin main
+.\scripts\remasking_modal.ps1 -Mode preflight -ModelRevision $MODEL_SHA
+
+# Dry preview of Modal 4-cell 8-question pilot:
+.\scripts\remasking_modal.ps1 -Mode pilot -ModelRevision $MODEL_SHA
+
+# BILLED. Run only after approving the L4/A100 budget:
+.\scripts\remasking_modal.ps1 -Mode pilot -ModelRevision $MODEL_SHA -Execute
+
+# BILLED, bounded to 4 new conditions; repeat only after reviewing results:
+.\scripts\remasking_modal.ps1 -Mode five-seed -ModelRevision $MODEL_SHA -Samples 64 -LimitConditions 4 -Execute
+
+# Read-only output listing:
+.\scripts\remasking_modal.ps1 -Mode volumes
+```
+
+All GPU jobs run remotely on Modal, not on the Windows machine. The wrapper
+does not implicitly request paid GPU resources, rerun a completed cell, or
+submit anything to Hugging Face.
